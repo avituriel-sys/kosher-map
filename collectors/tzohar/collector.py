@@ -65,7 +65,8 @@ USER_AGENT = (
 )
 
 REQUEST_TIMEOUT_SECONDS = 60
-POLITE_DELAY_SECONDS = 3.0
+POLITE_DELAY_SECONDS = 4.0
+RETRY_WAITS_SECONDS = (30, 60, 120)
 
 SEARCH_RADIUS_KM = 25
 # Asked for per circle. If a response comes back with exactly this many
@@ -170,8 +171,26 @@ def _fetch_circle(session: requests.Session, lat: float, lng: float) -> list[dic
         "max_results": MAX_RESULTS,
         "search_radius": SEARCH_RADIUS_KM,
     }
+    # The site sometimes drops the connection partway through a run (seen on
+    # 2026-12-14 after ~22 requests) or answers 429/5xx; wait and retry a few
+    # times before giving up on the whole run.
+    for attempt in range(len(RETRY_WAITS_SECONDS) + 1):
+        try:
+            response = session.get(AJAX_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
+            if response.status_code == 429 or response.status_code >= 500:
+                response.raise_for_status()
+            break
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as exc:
+            if attempt == len(RETRY_WAITS_SECONDS):
+                raise CollectorError(
+                    f"failed to fetch Tzohar stores near {lat},{lng}: {exc}"
+                ) from exc
+            wait = RETRY_WAITS_SECONDS[attempt]
+            logger.warning(
+                "tzohar: request near %s,%s failed (%s) - retrying in %ds", lat, lng, exc, wait
+            )
+            time.sleep(wait)
     try:
-        response = session.get(AJAX_URL, params=params, timeout=REQUEST_TIMEOUT_SECONDS)
         response.raise_for_status()
         data = response.json()
     except (requests.RequestException, ValueError) as exc:

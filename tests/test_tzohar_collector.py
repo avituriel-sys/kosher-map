@@ -262,3 +262,33 @@ def test_every_centre_is_inside_israel_and_spaced_for_coverage():
     for lat, lng in collector.CENTRES:
         assert lo_lat <= lat <= hi_lat and lo_lng <= lng <= hi_lng
     assert 25 <= len(collector.CENTRES) <= 45
+
+
+class _FlakySession:
+    """Drops the connection a given number of times, then answers normally."""
+
+    def __init__(self, failures, payload):
+        self.failures, self.payload, self.calls = failures, payload, 0
+
+    def get(self, url, params=None, timeout=None):
+        self.calls += 1
+        if self.calls <= self.failures:
+            raise requests.ConnectionError("Remote end closed connection without response")
+        return _FakeResponse(self.payload)
+
+    def close(self):
+        pass
+
+
+def test_a_dropped_connection_is_retried(permitted):
+    session = _FlakySession(failures=2, payload=[_store(1)])
+    records = collector.collect(session=session, centres=[(31.68, 35.0)])
+    assert [r["source_record_id"] for r in records] == ["1"]
+    assert session.calls == 3
+
+
+def test_a_connection_that_keeps_dropping_fails_loudly(permitted):
+    session = _FlakySession(failures=99, payload=[_store(1)])
+    with pytest.raises(CollectorError, match="Remote end closed"):
+        collector.collect(session=session, centres=[(31.68, 35.0)])
+    assert session.calls == len(collector.RETRY_WAITS_SECONDS) + 1
