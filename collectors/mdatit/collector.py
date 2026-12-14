@@ -366,8 +366,16 @@ def _to_canonical_record(
     if geocoder is not None and cache is not None:
         query = f"{address}, {city}, ישראל"
         if cache.get(query) is not None or budget is None or budget.take():
-            geo = geocode_cached(query, geocoder, cache, ISRAEL_BOUNDS)
-            lat, lng, confidence = geo.lat, geo.lng, geo.confidence
+            try:
+                geo = geocode_cached(query, geocoder, cache, ISRAEL_BOUNDS)
+                lat, lng, confidence = geo.lat, geo.lng, geo.confidence
+            except requests.RequestException as exc:
+                # Geocoder outage: keep the listing, without coordinates for
+                # now, and stop spending this run's budget on a service that
+                # is down. The address is not cached, so a later run retries.
+                logger.warning("mdatit: geocoding failed (%s) - no more lookups this run", exc)
+                if budget is not None:
+                    budget.remaining = 0
 
     return {
         "source_id": source_id_for(authority_id),

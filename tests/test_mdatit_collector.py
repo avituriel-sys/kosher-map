@@ -258,3 +258,23 @@ def test_geocode_budget_limits_new_lookups_and_cache_fills_later(session, tmp_pa
     )
     assert geocoder.calls == 10
     assert sum(r["lat"] is not None for r in second) > sum(r["lat"] is not None for r in first)
+
+
+class _DownGeocoder(Geocoder):
+    def __init__(self):
+        self.calls = 0
+
+    def geocode(self, query):
+        self.calls += 1
+        raise requests.HTTPError("503 Server Error: first byte timeout")
+
+
+def test_a_geocoder_outage_keeps_the_listings_and_stops_lookups(session, tmp_path):
+    geocoder = _DownGeocoder()
+    records = collector.collect(
+        [TEL_MOND], session=session, geocoder=geocoder,
+        geocode_cache_path=tmp_path / "cache.json", geocode_budget=50,
+    )
+    assert len(records) == 27  # every listing still collected
+    assert all(r["lat"] is None for r in records)
+    assert geocoder.calls == 1  # gave up after the first failure

@@ -46,6 +46,7 @@ NOMINATIM_MIN_INTERVAL_SECONDS = 1.0
 # gets permanently misfiled as "this address doesn't exist."
 NOMINATIM_EMPTY_RESULT_RETRIES = 2
 NOMINATIM_RETRY_BACKOFF_SECONDS = 2.0
+NOMINATIM_SERVER_ERROR_WAITS_SECONDS = (10, 30, 60)
 
 
 @dataclass
@@ -94,19 +95,32 @@ class NominatimGeocoder(Geocoder):
         return GeocodeResult(lat=lat, lng=lng, confidence=confidence, out_of_bounds=False)
 
     def _search(self, query: str) -> list[dict]:
-        self._respect_rate_limit()
-        response = self._session.get(
-            NOMINATIM_URL,
-            params={
-                "q": query,
-                "format": "jsonv2",
-                "addressdetails": 1,
-                "limit": 1,
-            },
-            timeout=20,
-        )
-        response.raise_for_status()
-        return response.json()
+        # Nominatim's free service occasionally answers 503 ("first byte
+        # timeout") or times out (seen 2026-12-14 mid-backfill); wait and retry
+        # a few times before letting the error through.
+        for wait in (*NOMINATIM_SERVER_ERROR_WAITS_SECONDS, None):
+            self._respect_rate_limit()
+            try:
+                response = self._session.get(
+                    NOMINATIM_URL,
+                    params={
+                        "q": query,
+                        "format": "jsonv2",
+                        "addressdetails": 1,
+                        "limit": 1,
+                    },
+                    timeout=20,
+                )
+                if response.status_code < 500 and response.status_code != 429:
+                    response.raise_for_status()
+                    return response.json()
+                if wait is None:
+                    response.raise_for_status()
+            except (requests.ConnectionError, requests.Timeout):
+                if wait is None:
+                    raise
+            time.sleep(wait)
+        raise AssertionError("unreachable")
 
     def _respect_rate_limit(self) -> None:
         elapsed = time.monotonic() - self._last_request_at
