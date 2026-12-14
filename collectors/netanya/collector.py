@@ -140,9 +140,11 @@ def _fetch_all_cards(session: requests.Session) -> list[_RawCard]:
             page_cards = _parse_cards(soup)
             if page_cards or wait is None:
                 break
+            title = soup.title.get_text(strip=True) if soup.title else None
             logger.warning(
-                "netanya: page %d came back with no listings - retrying in %ds",
-                page_num, wait,
+                "netanya: page %d came back with no listings (%d bytes, title %r) "
+                "- retrying in %ds",
+                page_num, len(html), title, wait,
             )
             time.sleep(wait)
         if not page_cards:
