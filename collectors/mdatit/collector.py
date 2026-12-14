@@ -126,11 +126,17 @@ def collect(
     geocoder: Geocoder | None = None,
     geocode_cache_path: Path = DEFAULT_GEOCODE_CACHE_PATH,
     geocode: bool = True,
+    geocode_budget: int | None = None,
 ) -> list[dict]:
     """Return canonical records for every business of each requested
     authority. `geocode=False` skips address lookups (records carry no
     coordinates) - useful for a dry run that shouldn't spend 1 request per
     second per address on Nominatim.
+
+    `geocode_budget` caps how many addresses not already in the cache are
+    looked up in this run; the rest carry no coordinates this time and are
+    picked up by later runs. Nominatim's free service is not meant for bulk
+    geocoding, and the full portal selection is ~6,600 addresses.
     """
     authority_ids = list(authority_ids)
     if not authority_ids:
@@ -157,6 +163,7 @@ def collect(
             session.close()
 
     cache = geocoder_instance = None
+    budget = _GeocodeBudget(geocode_budget)
     if geocode:
         geocoder_instance = geocoder or NominatimGeocoder()
         cache = GeocodeCache(geocode_cache_path)
@@ -168,7 +175,7 @@ def collect(
             skipped = 0
             for site in sites_by_authority[authority_id]:
                 record = _to_canonical_record(
-                    site, authority_id, authority_name, geocoder_instance, cache
+                    site, authority_id, authority_name, geocoder_instance, cache, budget
                 )
                 if record is None:
                     skipped += 1
@@ -183,6 +190,11 @@ def collect(
         if cache is not None:
             cache.save()
 
+    if budget.deferred:
+        logger.warning(
+            "mdatit: geocoding budget used up - %d address(es) left without "
+            "coordinates until a later run", budget.deferred,
+        )
     for record in records:
         validate_record(record)
     return records
@@ -283,12 +295,31 @@ def _certificate_facts(certificates: list[dict]) -> tuple[list[str] | None, str]
     return (sorted(kosher_types) or None), level
 
 
+class _GeocodeBudget:
+    """How many uncached addresses may still be geocoded in this run (None =
+    no limit)."""
+
+    def __init__(self, limit: int | None):
+        self.remaining = limit
+        self.deferred = 0
+
+    def take(self) -> bool:
+        if self.remaining is None:
+            return True
+        if self.remaining > 0:
+            self.remaining -= 1
+            return True
+        self.deferred += 1
+        return False
+
+
 def _to_canonical_record(
     site: dict,
     authority_id: int,
     authority_name: str,
     geocoder: Geocoder | None,
     cache: GeocodeCache | None,
+    budget: _GeocodeBudget | None = None,
 ) -> dict | None:
     name_raw = (site.get("SiteName") or "").strip()
     address = _clean_address(site.get("SiteAddress"))
@@ -313,10 +344,10 @@ def _to_canonical_record(
 
     lat = lng = confidence = None
     if geocoder is not None and cache is not None:
-        geo = geocode_cached(
-            f"{address}, {city}, ישראל", geocoder, cache, ISRAEL_BOUNDS
-        )
-        lat, lng, confidence = geo.lat, geo.lng, geo.confidence
+        query = f"{address}, {city}, ישראל"
+        if cache.get(query) is not None or budget is None or budget.take():
+            geo = geocode_cached(query, geocoder, cache, ISRAEL_BOUNDS)
+            lat, lng, confidence = geo.lat, geo.lng, geo.confidence
 
     return {
         "source_id": source_id_for(authority_id),

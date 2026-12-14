@@ -226,3 +226,35 @@ def test_unmatched_description_is_reported_as_unmatched():
     assert map_category("סוג לא מוכר לחלוטין", "x") == ("other", False)
     # A blank description with an unrecognisable name is expected, not a warning case.
     assert map_category("", "שם שאינו אומר כלום") == ("other", False)
+
+
+class _CountingGeocoder(Geocoder):
+    def __init__(self):
+        self.calls = 0
+
+    def geocode(self, query):
+        self.calls += 1
+        return GeocodeResult(lat=32.25, lng=34.92, confidence="high", out_of_bounds=False)
+
+
+def test_geocode_budget_limits_new_lookups_and_cache_fills_later(session, tmp_path, caplog):
+    cache_path = tmp_path / "cache.json"
+    geocoder = _CountingGeocoder()
+    with caplog.at_level("WARNING"):
+        first = collector.collect(
+            [TEL_MOND], session=session, geocoder=geocoder,
+            geocode_cache_path=cache_path, geocode_budget=5,
+        )
+    assert geocoder.calls == 5
+    assert sum(r["lat"] is not None for r in first) >= 5
+    assert any(r["lat"] is None for r in first)
+    assert any("budget used up" in m for m in caplog.messages)
+
+    # A later run re-uses the 5 cached addresses for free and spends its own
+    # budget on new ones.
+    second = collector.collect(
+        [TEL_MOND], session=session, geocoder=geocoder,
+        geocode_cache_path=cache_path, geocode_budget=5,
+    )
+    assert geocoder.calls == 10
+    assert sum(r["lat"] is not None for r in second) > sum(r["lat"] is not None for r in first)

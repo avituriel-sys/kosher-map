@@ -95,6 +95,37 @@ def _mdatit_pilot():
     return [(source_id, rows, True) for source_id, rows in sorted(by_source.items())]
 
 
+# The national m-datit portal, restricted to councils that clearly keep it up
+# to date (survey of all 143 authorities on 2026-12-14). The portal removes
+# certificates once they expire - not one expired certificate was listed - so
+# a council's share of businesses carrying a current certificate shows whether
+# it issues and renews certificates through the system. Included: the 59
+# councils where at least 80% of businesses have one (6,670 businesses),
+# minus Givat Shmuel (56), which is collected from its own site. Left out: 10
+# partly-maintained councils (e.g. Netanya, Kiryat Ono, Tel Mond) and 73 with
+# no certificates at all (e.g. Tel Aviv, Petah Tikva, Rishon LeZion, Ashdod).
+# Re-survey occasionally before adding or dropping a council.
+MDATIT_AUTHORITY_IDS = [
+    1, 3, 25, 35, 58, 19, 16, 22, 161, 165, 201, 43, 61, 24, 164, 163, 23,
+    173, 72, 178, 51, 67, 54, 122, 53, 169, 69, 111, 64, 177, 32, 186, 181,
+    93, 55, 65, 195, 57, 37, 82, 90, 89, 77, 81, 79, 197, 74, 110, 102, 109,
+    185, 91, 95, 208, 92, 106, 96, 103,
+]
+# New addresses geocoded per weekly run (~20 minutes at Nominatim's one per
+# second); the rest get coordinates on later runs from the committed cache.
+MDATIT_GEOCODE_BUDGET = 1200
+
+
+def _mdatit():
+    from collectors.mdatit.collector import collect
+
+    records = collect(MDATIT_AUTHORITY_IDS, geocode_budget=MDATIT_GEOCODE_BUDGET)
+    by_source: dict[str, list[dict]] = {}
+    for record in records:
+        by_source.setdefault(record["source_id"], []).append(record)
+    return [(source_id, rows, True) for source_id, rows in sorted(by_source.items())]
+
+
 SOURCES = {
     "netanya": _netanya,
     "tlv": _tlv,
@@ -104,6 +135,7 @@ SOURCES = {
     "petah_tikva": _petah_tikva,
     "tzohar": _tzohar,
     "mdatit_pilot": _mdatit_pilot,
+    "mdatit": _mdatit,
 }
 
 

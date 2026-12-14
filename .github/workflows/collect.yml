@@ -37,7 +37,7 @@ jobs:
         # must not stop the others, and each still fails its own job
         # (triggering GitHub's built-in failed-workflow email) rather
         # than being silently swallowed.
-        source: [netanya, tlv, tlv_revoked, raanana, givat_shmuel, petah_tikva]
+        source: [netanya, tlv, tlv_revoked, raanana, givat_shmuel, petah_tikva, mdatit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,11 +51,20 @@ jobs:
       # cache is what makes that true across runs, not just within one -
       # without committing back here, every address discovered after
       # today would get silently re-geocoded every week forever.
+      # Runs even if the collection itself failed (e.g. the drop guard), so
+      # coordinates already looked up are never paid for twice. Two jobs
+      # (tlv, mdatit) commit caches, so pull before pushing.
       - name: Commit updated geocode cache
-        if: matrix.source == 'tlv'
+        if: always() && (matrix.source == 'tlv' || matrix.source == 'mdatit')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/geocode_cache/tlv.json
-          git diff --cached --quiet || git commit -m "Update TLV geocode cache [skip ci]"
-          git push
+          [ -f data/geocode_cache/${{ matrix.source }}.json ] || exit 0
+          git add data/geocode_cache/${{ matrix.source }}.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update ${{ matrix.source }} geocode cache [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
