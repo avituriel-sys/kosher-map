@@ -9,9 +9,13 @@ name: Keep Supabase awake
 #
 # This only reads - it never writes. If it ever starts failing the project is
 # already paused: restore it from the Supabase dashboard (Restore project).
+#
+# SCHEDULE TURNED OFF 2026-12-14: the pings did not count as activity -
+# the project paused on 2026-10-26 and again around 2026-11-23 while every
+# ping was succeeding - so the schedule only produced failure emails while
+# paused. Kept for manual use (`gh workflow run keepalive.yml`) as a quick
+# "is the database reachable?" check.
 on:
-  schedule:
-    - cron: "17 6 */3 * *"
   workflow_dispatch: {}
 
 jobs:

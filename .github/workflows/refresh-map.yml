@@ -6,12 +6,17 @@ name: Refresh public map data
 # below for why this workflow can't just rely on deploy-pages.yml's own
 # push trigger).
 #
-# Manual only (workflow_dispatch): triggered from this repo's Actions
-# tab ("Run workflow"), or `gh workflow run refresh-map.yml`, whenever
-# an admin has resolved corrections/anomalies worth publishing. Not on
-# a schedule - collect.yml's weekly run doesn't touch business_override
-# or businesses.json, so this is a deliberate, separate action.
+# Runs weekly on Monday at 06:00 UTC, three hours after collect.yml's
+# weekly run (03:00 UTC, ~15 minutes), so each week's collection is
+# published without a manual step (added 2026-12-14). Still also manual
+# (workflow_dispatch): triggered from this repo's Actions tab ("Run
+# workflow"), or `gh workflow run refresh-map.yml`, whenever an admin has
+# resolved corrections/anomalies worth publishing or after a hand-run
+# collection. If the database is paused this run simply fails; nothing is
+# published from a stale export.
 on:
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch: {}
 
 permissions:
