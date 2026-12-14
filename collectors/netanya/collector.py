@@ -74,6 +74,7 @@ USER_AGENT = (
 REQUEST_TIMEOUT_SECONDS = 30
 POLITE_DELAY_SECONDS = 1.5
 MAX_PAGES = 50  # sanity cap; a real run should never get near this
+EMPTY_PAGE_RETRY_WAITS_SECONDS = (30, 90)
 
 _WAZE_LL_RE = re.compile(r"[?&]ll=([\-0-9.]+)%2C([\-0-9.]+)")
 
@@ -130,10 +131,20 @@ def _fetch_all_cards(session: requests.Session) -> list[_RawCard]:
                 f"completion - refusing to loop forever"
             )
 
-        html = _get(session, next_url)
-        soup = BeautifulSoup(html, "lxml")
-
-        page_cards = _parse_cards(soup)
+        # The council sites (same hosting as Raanana/Petah Tikva) sometimes
+        # answer with a page that has no listings (seen 2026-12-14, fine on
+        # retry) - wait and try again before calling it a markup change.
+        for wait in (*EMPTY_PAGE_RETRY_WAITS_SECONDS, None):
+            html = _get(session, next_url)
+            soup = BeautifulSoup(html, "lxml")
+            page_cards = _parse_cards(soup)
+            if page_cards or wait is None:
+                break
+            logger.warning(
+                "netanya: page %d came back with no listings - retrying in %ds",
+                page_num, wait,
+            )
+            time.sleep(wait)
         if not page_cards:
             raise CollectorError(
                 f"page {page_num} ({next_url}) returned zero listing cards; "

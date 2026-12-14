@@ -48,6 +48,7 @@ USER_AGENT = (
 REQUEST_TIMEOUT_SECONDS = 30
 POLITE_DELAY_SECONDS = 1.5
 MAX_PAGES = 50
+EMPTY_PAGE_RETRY_WAITS_SECONDS = (30, 90)
 
 ISRAEL_BOUNDS = (29.4, 33.4, 34.2, 35.9)  # min_lat, max_lat, min_lng, max_lng
 _WAZE_LL_RE = re.compile(r"[?&]ll=([\-0-9.]+)%2C([\-0-9.]+)")
@@ -110,8 +111,19 @@ def _fetch_all_cards(session: requests.Session, config: CouncilConfig) -> list[_
                 f"{config.source_id}: exceeded MAX_PAGES={MAX_PAGES} without pagination "
                 f"reporting completion - refusing to loop forever"
             )
-        soup = BeautifulSoup(_get(session, next_url), "lxml")
-        page_cards = _parse_cards(soup)
+        # The council sites sometimes answer with a page that has no listings
+        # (seen 2026-12-14, fine on retry) - wait and try again before calling
+        # it a markup change.
+        for wait in (*EMPTY_PAGE_RETRY_WAITS_SECONDS, None):
+            soup = BeautifulSoup(_get(session, next_url), "lxml")
+            page_cards = _parse_cards(soup)
+            if page_cards or wait is None:
+                break
+            logger.warning(
+                "%s: page %d came back with no listings - retrying in %ds",
+                config.source_id, page_num, wait,
+            )
+            time.sleep(wait)
         if not page_cards:
             raise CollectorError(
                 f"{config.source_id}: page {page_num} ({next_url}) returned zero listing "

@@ -58,6 +58,7 @@ from pathlib import Path
 
 import requests
 from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from collectors.common.geocoding import (
     GeocodeCache,
@@ -102,9 +103,28 @@ _BAAL_RE = re.compile(r'\s*בע"מ\s*$')
 
 
 class _LegacyTLSAdapter(HTTPAdapter):
+    """TLS settings the portal's old server needs, plus retries.
+
+    On GitHub's Ubuntu runners (OpenSSL 3, stricter defaults than the Windows
+    Python build) the handshake failed with "UNEXPECTED_EOF_WHILE_READING"
+    even at SECLEVEL=1 (2026-12-14), while the same site answered fine from
+    elsewhere. Allowing legacy server renegotiation is the usual fix for that
+    server behaviour; transient connection drops are retried.
+    """
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault(
+            "max_retries",
+            Retry(total=4, connect=4, read=2, backoff_factor=5,
+                  status_forcelist=(429, 500, 502, 503, 504),
+                  allowed_methods=None),
+        )
+        super().__init__(*args, **kwargs)
+
     def init_poolmanager(self, *args, **kwargs):
         context = ssl.create_default_context()
         context.set_ciphers("DEFAULT@SECLEVEL=1")
+        context.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
         kwargs["ssl_context"] = context
         super().init_poolmanager(*args, **kwargs)
 
