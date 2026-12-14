@@ -5152,5 +5152,83 @@
     "lng": 34.754251,
     "confidence": "high",
     "out_of_bounds": false
+  },
+  "רוטשילד 24, תל אביב-יפו, ישראל": {
+    "lat": 32.0659939,
+    "lng": 34.7772183,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "אלנבי 101, תל אביב-יפו, ישראל": {
+    "lat": 32.064457,
+    "lng": 34.772768,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שוק הנמל, תל אביב-יפו, ישראל": {
+    "lat": 32.098858,
+    "lng": 34.773765,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "החשמונאים 103, תל אביב-יפו, ישראל": {
+    "lat": 32.0696416,
+    "lng": 34.784365,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "אלנבי 95, תל אביב-יפו, ישראל": {
+    "lat": 32.064971,
+    "lng": 34.772536,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הכרמל 15, תל אביב-יפו, ישראל": {
+    "lat": 32.0686207,
+    "lng": 34.7684836,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הכרמל 44, תל אביב-יפו, ישראל": {
+    "lat": 32.06834,
+    "lng": 34.768666,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "מצדה 7, תל אביב-יפו, ישראל": {
+    "lat": 32.084983,
+    "lng": 34.775791,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "העליה 22, תל אביב-יפו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אופנהיימר 17, תל אביב-יפו, ישראל": {
+    "lat": 32.121367,
+    "lng": 34.800256,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "אבן גבירול 13, תל אביב-יפו, ישראל": {
+    "lat": 32.0725317,
+    "lng": 34.7816513,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "רוטשילד 31, תל אביב-יפו, ישראל": {
+    "lat": 32.0637961,
+    "lng": 34.773264,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הצנחנים 15, תל אביב-יפו, ישראל": {
+    "lat": 32.116067,
+    "lng": 34.841388,
+    "confidence": "high",
+    "out_of_bounds": false
   }
 }
