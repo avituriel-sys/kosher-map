@@ -379,23 +379,55 @@ def _complete_from_dropdown(
     return cards
 
 
+# The מהדרין list outgrew one page in December 2026 (129 businesses, page size
+# 120). Paging on this site can't be trusted, so it is read both ways: its own
+# pages, and once per region (the search form's region filter), each of which
+# fits on one page. On 2026-12-14 both gave the same 129.
+MAX_MEHADRIN_PAGES = 5
+
+
 def _fetch_mehadrin_cards(session: requests.Session) -> list[_RawCard]:
-    """The מהדרין-supervised businesses, as full listing cards, from the site's
-    own filtered list. That list is a single page (112 on 2026-11-03, page size
-    120), so the paging problem doesn't touch it; if it ever outgrows one page
-    this refuses rather than trust the broken paging."""
+    """The מהדרין-supervised businesses, as full listing cards: the union of
+    the paged מהדרין list and the same list split by region."""
     soup = BeautifulSoup(_get(session, MEHADRIN_URL), "lxml")
-    cards = _parse_cards(soup)
-    if not cards:
+    first_page = _parse_cards(soup)
+    if not first_page:
         raise CollectorError(
             f"the מהדרין list ({MEHADRIN_URL}) returned zero cards; markup likely changed"
         )
-    if _find_next_page_url(soup) is not None:
-        raise CollectorError(
-            "the מהדרין list now spans more than one page, and the site's "
-            "paging is unreliable - the collector needs a new way to read it"
-        )
-    return cards
+    by_identity = {card.identity: card for card in first_page}
+
+    url, pages = _find_next_page_url(soup), 1
+    while url and pages < MAX_MEHADRIN_PAGES:
+        time.sleep(POLITE_DELAY_SECONDS)
+        page = BeautifulSoup(_get(session, url), "lxml")
+        for card in _parse_cards(page):
+            by_identity.setdefault(card.identity, card)
+        url, pages = _find_next_page_url(page), pages + 1
+
+    regions = [
+        option["value"]
+        for option in soup.select("select[name=region] option")
+        if option.get("value")
+    ]
+    if not regions:
+        logger.warning("tlv: no region filter found on the מהדרין page; using its pages only")
+    for region in regions:
+        time.sleep(POLITE_DELAY_SECONDS)
+        page = BeautifulSoup(_get(session, f"{MEHADRIN_URL}&region={region}"), "lxml")
+        if _find_next_page_url(page) is not None:
+            logger.warning(
+                "tlv: the מהדרין list for region %s spans more than one page; "
+                "only its first page is used", region,
+            )
+        for card in _parse_cards(page):
+            by_identity.setdefault(card.identity, card)
+
+    logger.info(
+        "tlv: מהדרין list: %d businesses (%d page(s), %d regions)",
+        len(by_identity), pages, len(regions),
+    )
+    return list(by_identity.values())
 
 
 def _add_cards_missing_from_mehadrin_list(

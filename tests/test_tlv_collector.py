@@ -447,16 +447,50 @@ def test_missing_business_dropdown_fails_loudly(monkeypatch, fake_collect_env):
         _run(monkeypatch, fake_collect_env, get)
 
 
-def test_mehadrin_list_outgrowing_one_page_is_refused(monkeypatch, fake_collect_env):
+def test_a_mehadrin_list_over_several_pages_is_read_in_full(monkeypatch, fake_collect_env):
     real = _fake_get_all_pages()
+    region_requests = []
 
     def get(session, url):
         if "kashrut=318" in url:
-            return _fixture_text("mehadrin_p1.html")  # still has its "next" link
+            if "region=" in url:
+                region_requests.append(url)
+                return _single_page(_fixture_text("mehadrin_p1.html"))
+            if "/page/2/" in url:
+                return _fixture_text("mehadrin_p2.html")
+            return _fixture_text("mehadrin_p1.html")  # has its "next" link
         return real(session, url)
 
-    with pytest.raises(CollectorError, match="more than one page"):
-        _run(monkeypatch, fake_collect_env, get)
+    records = _run(monkeypatch, fake_collect_env, get)
+    mehadrin_all = {
+        c.identity
+        for name in ("mehadrin_p1.html", "mehadrin_p2.html")
+        for c in collector._parse_cards(BeautifulSoup(_fixture_text(name), "lxml"))
+    }
+    got = {r["source_record_id"] for r in records if r["supervision_level"] == "mehadrin"}
+    assert got == mehadrin_all  # both pages' businesses are מהדרין
+    # and the region split was used too, once per region in the form
+    regions = BeautifulSoup(_fixture_text("mehadrin_p1.html"), "lxml").select(
+        "select[name=region] option[value]"
+    )
+    assert len(region_requests) == len([o for o in regions if o["value"]]) > 0
+
+
+def test_mehadrin_region_lists_fill_what_the_paging_skips(monkeypatch, fake_collect_env):
+    real = _fake_get_all_pages()
+    p1 = _fixture_text("mehadrin_p1.html")
+
+    def get(session, url):
+        if "kashrut=318" in url:
+            if "region=" in url:
+                return _single_page(p1)
+            return _single_page(_drop_cards(p1, 0, 10))  # paging repeats/skips 10
+        return real(session, url)
+
+    records = _run(monkeypatch, fake_collect_env, get)
+    p1_ids = {c.identity for c in collector._parse_cards(BeautifulSoup(p1, "lxml"))}
+    got = {r["source_record_id"] for r in records if r["supervision_level"] == "mehadrin"}
+    assert p1_ids <= got
 
 
 def test_assign_supervision_marks_everything_not_mehadrin_as_regular():
