@@ -9,6 +9,8 @@ keyword-based rather than an exact-value table because councils fill the
 field in their own words ("מסעדה בשרית, שווארמה, שניצל", "מפעל מוצרי מאפה").
 """
 
+import re
+
 # Order matters - the first matching group wins. The order encodes the
 # collisions seen in the pilot data, e.g. "מפעל מוצרי מאפה" must be a
 # factory rather than a bakery, "מסעדת סושי" a sushi place rather than a
@@ -42,6 +44,9 @@ DESCRIPTION_KEYWORDS = [
 # collectors treat "מזנון" (snack bar).
 _GROUP_TO_CANONICAL = {"restaurant_fast": "restaurant", "factory_prod": "factory"}
 
+# Whole words that mark a bar or pub ("בר יינות", "בר קוקטיילים", "פאב").
+BAR_WORDS = {"בר", "פאב", "באר"}
+
 # A deliberately small set of unambiguous words used only when the
 # description is blank, matched against the business *name*. Rishon in
 # particular prefixes names with the type ("אולם - אדל", "מפעל - ...",
@@ -74,6 +79,11 @@ def map_category(description: str | None, name: str | None) -> tuple[str, bool]:
         for canonical, words in DESCRIPTION_KEYWORDS:
             if any(w in text for w in words):
                 return _GROUP_TO_CANONICAL.get(canonical, canonical), True
+        # Bars and pubs count as eateries (decided 2026-12-15). Matched as
+        # whole words, since "בר" inside other words ("בריאות", "ברזל") must
+        # not count.
+        if set(re.split(r"[\s\-–,/()|]+", text)) & BAR_WORDS:
+            return "restaurant", True
         return "other", False
 
     label = (name or "").strip()
