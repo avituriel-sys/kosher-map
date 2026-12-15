@@ -278,3 +278,13 @@ def test_a_geocoder_outage_keeps_the_listings_and_stops_lookups(session, tmp_pat
     assert len(records) == 27  # every listing still collected
     assert all(r["lat"] is None for r in records)
     assert geocoder.calls == 1  # gave up after the first failure
+
+
+def test_certified_only_council_keeps_just_businesses_with_a_certificate(session):
+    everything = collector.collect([TEL_MOND], session=session, geocode=False)
+    certified = collector.collect(
+        [TEL_MOND], session=session, geocode=False, certified_only_ids=[TEL_MOND],
+    )
+    assert 0 < len(certified) < len(everything)
+    assert all(r["supervision_level"] != "unknown" for r in certified)
+    assert {r["source_record_id"] for r in certified} <= {r["source_record_id"] for r in everything}

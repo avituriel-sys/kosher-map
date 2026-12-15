@@ -147,6 +147,7 @@ def collect(
     geocode_cache_path: Path = DEFAULT_GEOCODE_CACHE_PATH,
     geocode: bool = True,
     geocode_budget: int | None = None,
+    certified_only_ids: Iterable[int] = (),
 ) -> list[dict]:
     """Return canonical records for every business of each requested
     authority. `geocode=False` skips address lookups (records carry no
@@ -157,8 +158,13 @@ def collect(
     looked up in this run; the rest carry no coordinates this time and are
     picked up by later runs. Nominatim's free service is not meant for bulk
     geocoding, and the full portal selection is ~6,600 addresses.
+
+    For the authorities in `certified_only_ids` only businesses carrying a
+    current certificate are returned: those councils keep the portal partly
+    up to date, so a listing without a certificate may be closed or lapsed.
     """
     authority_ids = list(authority_ids)
+    certified_only = set(certified_only_ids)
     if not authority_ids:
         raise CollectorError("no authority ids requested")
 
@@ -192,8 +198,11 @@ def collect(
     try:
         for authority_id in authority_ids:
             authority_name = authorities[authority_id]
-            skipped = 0
+            skipped = uncertified = 0
             for site in sites_by_authority[authority_id]:
+                if authority_id in certified_only and not site.get("lstKosherCertificateIssued"):
+                    uncertified += 1
+                    continue
                 record = _to_canonical_record(
                     site, authority_id, authority_name, geocoder_instance, cache, budget
                 )
@@ -205,6 +214,11 @@ def collect(
                 logger.warning(
                     "mdatit: %s: skipped %d listing(s) with no address (nothing to "
                     "place on a map)", authority_name, skipped,
+                )
+            if uncertified:
+                logger.info(
+                    "mdatit: %s: left out %d listing(s) without a current "
+                    "certificate (certified-only council)", authority_name, uncertified,
                 )
     finally:
         if cache is not None:

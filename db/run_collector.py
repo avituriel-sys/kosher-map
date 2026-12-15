@@ -105,12 +105,22 @@ def _mdatit_pilot():
 # partly-maintained councils (e.g. Netanya, Kiryat Ono, Tel Mond) and 73 with
 # no certificates at all (e.g. Tel Aviv, Petah Tikva, Rishon LeZion, Ashdod).
 # Re-survey occasionally before adding or dropping a council.
+#
+# 2026-12-15 (user's decision after reviewing small towns): the partly-
+# maintained councils are now included too, but only their businesses that
+# carry a current certificate - see MDATIT_CERTIFIED_ONLY_IDS. Councils with
+# their own collector (Netanya 8, Givat Shmuel 56, Tel Aviv 2, Petah Tikva 6,
+# Raanana 21) stay out so nothing is listed twice.
 MDATIT_AUTHORITY_IDS = [
     1, 3, 25, 35, 58, 19, 16, 22, 161, 165, 201, 43, 61, 24, 164, 163, 23,
     173, 72, 178, 51, 67, 54, 122, 53, 169, 69, 111, 64, 177, 32, 186, 181,
     93, 55, 65, 195, 57, 37, 82, 90, 89, 77, 81, 79, 197, 74, 110, 102, 109,
     185, 91, 95, 208, 92, 106, 96, 103,
 ]
+# Kiryat Ono 44, Kfar Pines-Menashe 174, Tel Mond 80, Metula 107, Kochav Yair
+# 84, Emmanuel 104, Kedumim 98, Hatzor HaGlilit 85, Gan Yavne 62 (190
+# certified businesses in the 2026-12-14 survey).
+MDATIT_CERTIFIED_ONLY_IDS = [44, 174, 80, 107, 84, 104, 98, 85, 62]
 # New addresses geocoded per weekly run (~20 minutes at Nominatim's one per
 # second); the rest get coordinates on later runs from the committed cache.
 MDATIT_GEOCODE_BUDGET = 1200
@@ -119,7 +129,11 @@ MDATIT_GEOCODE_BUDGET = 1200
 def _mdatit():
     from collectors.mdatit.collector import collect
 
-    records = collect(MDATIT_AUTHORITY_IDS, geocode_budget=MDATIT_GEOCODE_BUDGET)
+    records = collect(
+        MDATIT_AUTHORITY_IDS + MDATIT_CERTIFIED_ONLY_IDS,
+        geocode_budget=MDATIT_GEOCODE_BUDGET,
+        certified_only_ids=MDATIT_CERTIFIED_ONLY_IDS,
+    )
     by_source: dict[str, list[dict]] = {}
     for record in records:
         by_source.setdefault(record["source_id"], []).append(record)
