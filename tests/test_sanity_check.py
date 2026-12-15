@@ -215,6 +215,7 @@ def test_map_cuisine_type(external_category, expected):
         ("יקב", "winery"),
         ("בית ילדים", "institutional_kitchen"),
         ("חנות קינוחים", "bakery_patisserie"),
+        ("פטיסרי", "bakery_patisserie"),
         ("בר", "restaurant"),
         ("פאב", "restaurant"),
         ("בר יינות", "restaurant"),
