@@ -74,6 +74,14 @@ def _herzliya():
     return HERZLIYA.source_id, collect(HERZLIYA), True
 
 
+def _even_yehuda():
+    # Not fetched: reads the copy saved from a browser (see the collector).
+    # Run by hand after refreshing data/manual/even_yehuda.json.
+    from collectors.even_yehuda.collector import SOURCE_ID, collect
+
+    return SOURCE_ID, collect(), True
+
+
 def _tzohar():
     # Refuses to run unless TZOHAR_PERMISSION_CONFIRMED=1 (Tzohar's terms
     # forbid automated retrieval without written consent). Deliberately
@@ -158,6 +166,7 @@ SOURCES = {
     "givat_shmuel": _givat_shmuel,
     "petah_tikva": _petah_tikva,
     "herzliya": _herzliya,
+    "even_yehuda": _even_yehuda,
     "tzohar": _tzohar,
     "mdatit_pilot": _mdatit_pilot,
     "mdatit": _mdatit,

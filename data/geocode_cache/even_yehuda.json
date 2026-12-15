@@ -1,0 +1,194 @@
+{
+  "מתחם וינגייט, נתניה, ישראל": {
+    "lat": 32.2783348,
+    "lng": 34.8424493,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "משק 52, אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גיבורי ישראל 52, נתניה, ישראל": {
+    "lat": 32.2848206,
+    "lng": 34.8624463,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שיזף 1, אזה\"ת אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אזה\"ת אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "המייסדים 66, אבן יהודה, ישראל": {
+    "lat": 32.269954,
+    "lng": 34.8811361,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "תחנת דלק דור אלון, תל יצחק, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שיזף 10, אזה\"ת אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שיזף 11, אזה\"ת אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "צומת קיבוץ תל יצחק, אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "המייסדים, אבן יהודה, ישראל": {
+    "lat": 32.2694449,
+    "lng": 34.8928017,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "משק 51, אודים, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הנוטע 22, אבן יהודה, ישראל": {
+    "lat": 32.2680758,
+    "lng": 34.8862031,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מתחם הרכבת, בית יהושע, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קניון אבן יהודה, ישראל": {
+    "lat": 32.2691667,
+    "lng": 34.8905573,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "המייסדים 73, אבן יהודה, ישראל": {
+    "lat": 32.2699767,
+    "lng": 34.8768495,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "העצמאות 3, אבן יהודה, ישראל": {
+    "lat": 32.2781349,
+    "lng": 34.889304,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "האלה 23, אבן יהודה, ישראל": {
+    "lat": 32.2762943,
+    "lng": 34.8924425,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "המייסדים 63, אבן יהודה, ישראל": {
+    "lat": 32.2695244,
+    "lng": 34.889651,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "קניון קרסו אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "המייסדים 62, אבן יהודה, ישראל": {
+    "lat": 32.2703024,
+    "lng": 34.882833,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הרימון 1, בית יהושע, ישראל": {
+    "lat": 32.2580532,
+    "lng": 34.8690939,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "קניון המייסדים 41, אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הפלמ\"ח 21, אבן יהודה, ישראל": {
+    "lat": 32.2575501,
+    "lng": 34.8868927,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "משק בן ארצי, אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "רחוב העצמאות 3, אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "התכלת 1, בית יהושע, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הרימון 1, אבן יהודה, ישראל": {
+    "lat": 32.2803807,
+    "lng": 34.8932496,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "משק 17, אבן יהודה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "משק 17, בית יהושע, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מושב משמרת, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "המייסדים 56, אבן יהודה, ישראל": {
+    "lat": 32.2695244,
+    "lng": 34.889651,
+    "confidence": "medium",
+    "out_of_bounds": false
+  }
+}
