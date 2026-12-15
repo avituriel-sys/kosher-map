@@ -107,18 +107,28 @@ async function loadAnomalies() {
 async function fetchBusinesses(pairKeys) {
   const map = {};
   if (pairKeys.length === 0) return map;
-  // PostgREST has no direct "IN (pairs)" filter, so pull all active
-  // businesses referenced by any pending anomaly and match client-side -
-  // pending anomaly counts are small (a manageable review queue by
-  // design), so this stays cheap.
-  const sourceIds = [...new Set(pairKeys.map(k => k.split("|")[0]))];
-  const { data, error } = await sb
-    .from("business")
-    .select("source_id, source_record_id, name_raw, address_raw, city, phone")
-    .in("source_id", sourceIds);
-  if (error) throw error;
-  for (const row of data) {
-    map[`${row.source_id}|${row.source_record_id}`] = row;
+  // PostgREST has no direct "IN (pairs)" filter, so ask per source for just
+  // the record ids needed, in chunks. (Fetching every business of the
+  // sources involved stopped working once they passed Supabase's 1,000-row
+  // response limit: names went missing and the page showed raw ids.)
+  const idsBySource = {};
+  for (const key of pairKeys) {
+    const [sourceId, recordId] = key.split("|");
+    (idsBySource[sourceId] ||= new Set()).add(recordId);
+  }
+  for (const [sourceId, idSet] of Object.entries(idsBySource)) {
+    const ids = [...idSet];
+    for (let i = 0; i < ids.length; i += 100) {
+      const { data, error } = await sb
+        .from("business")
+        .select("source_id, source_record_id, name_raw, address_raw, city, phone")
+        .eq("source_id", sourceId)
+        .in("source_record_id", ids.slice(i, i + 100));
+      if (error) throw error;
+      for (const row of data) {
+        map[`${row.source_id}|${row.source_record_id}`] = row;
+      }
+    }
   }
   return map;
 }
