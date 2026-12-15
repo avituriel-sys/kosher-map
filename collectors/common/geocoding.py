@@ -18,11 +18,15 @@ OpenStreetMap-based approach elsewhere - see spec section 4).
 from __future__ import annotations
 
 import json
+import logging
+import os
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import requests
+
+logger = logging.getLogger(__name__)
 
 # Nominatim's usage policy (https://operations.osmfoundation.org/policies/nominatim/)
 # caps unauthenticated use at 1 request/second and requires a real
@@ -148,12 +152,33 @@ class GeocodeCache:
 
     def set(self, query: str, result: GeocodeResult) -> None:
         self._data[query] = asdict(result)
+        self._unsaved = getattr(self, "_unsaved", 0) + 1
+
+    def save_if_due(self, every: int = 25) -> None:
+        """Save after every `every` new entries rather than after each one."""
+        if getattr(self, "_unsaved", 0) >= every:
+            self.save()
 
     def save(self) -> None:
+        """Write the cache via a temporary file and an atomic rename, retrying
+        a few times: the project folder is synced by Dropbox, which can hold
+        the file for a moment and make a direct write fail ("Invalid
+        argument", seen 2026-12-15 mid-backfill). A save that still fails is
+        logged and skipped - the entries stay in memory for the next save."""
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(
-            json.dumps(self._data, ensure_ascii=False, indent=2), encoding="utf-8"
-        )
+        payload = json.dumps(self._data, ensure_ascii=False, indent=2)
+        tmp = self.path.with_suffix(self.path.suffix + ".tmp")
+        for attempt in range(5):
+            try:
+                tmp.write_text(payload, encoding="utf-8")
+                os.replace(tmp, self.path)
+                self._unsaved = 0
+                return
+            except OSError as exc:
+                if attempt == 4:
+                    logger.warning("geocode cache: could not save %s (%s) - will retry later", self.path, exc)
+                    return
+                time.sleep(2 * (attempt + 1))
 
 
 def geocode_cached(
@@ -165,11 +190,13 @@ def geocode_cached(
     than trusted (spec section 7: "resolving outside a sanity bounding
     box... goes into a manual review queue rather than onto the map").
 
-    Saves the cache to disk immediately after every genuinely new lookup
-    (not on cache hits). A first-time backfill can mean hundreds of
-    real geocoder calls at ~1/second; without saving as it goes, killing
-    or crashing the process partway through would silently discard
-    every lookup done so far and force starting over from nothing.
+    Saves the cache to disk every 25 genuinely new lookups (not on cache
+    hits); callers also save once at the end. A first-time backfill can mean
+    hundreds of real geocoder calls at ~1/second; without saving as it goes,
+    killing or crashing the process partway through would silently discard
+    every lookup done so far and force starting over from nothing. (It used
+    to save after every lookup, which fought with Dropbox's syncing of the
+    file.)
     """
     cached = cache.get(query)
     if cached is not None:
@@ -184,5 +211,5 @@ def geocode_cached(
             )
 
     cache.set(query, result)
-    cache.save()
+    cache.save_if_due()
     return result
