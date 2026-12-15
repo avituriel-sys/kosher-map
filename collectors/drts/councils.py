@@ -37,6 +37,8 @@ class CouncilConfig:
     # (name, fields) -> True to leave the listing out entirely
     is_excluded: Callable[[str, Fields], bool] = lambda name, fields: False
     city_normalize: dict[str, str] = field(default_factory=dict)
+    # data-display-name of the listing cards on the directory page
+    card_display_name: str = "summary-custom_list"
 
 
 # ---------------------------------------------------------------- Givat Shmuel
@@ -149,4 +151,50 @@ PETAH_TIKVA = CouncilConfig(
 )
 
 
-COUNCILS = {"givat_shmuel": GIVAT_SHMUEL, "petah_tikva": PETAH_TIKVA}
+# ------------------------------------------------------------------ Herzliya
+# mdh.org.il/directory-kashrut/ (surveyed 2026-12-15, 167 listings, 1 page).
+# Cards use the "summary-kasher" display and carry no Waze link; the
+# coordinates come from the page's map markers instead (see the collector).
+#   entity_field_field_type_of_supervision  "רגילה" / "מהדרין" / "רגילה(בשר חלק)"
+#   entity_field_field_balanit_name         kosher type: "בשרי, חלבי, פרווה" ...
+#   entity_field_directory_category         business type: "פיצריה", "איטליז" ...
+HZ_SUPERVISION_FIELD = "entity_field_field_type_of_supervision"
+HZ_KOSHER_TYPE_FIELD = "entity_field_field_balanit_name"
+HZ_CATEGORY_FIELD = "entity_field_directory_category"
+
+
+def _hz_supervision(fields: Fields) -> str:
+    value = fields.get(HZ_SUPERVISION_FIELD, "")
+    if value.startswith("מהדרין"):
+        return "mehadrin"
+    if value.startswith("רגילה"):
+        return "regular"
+    logger.warning("herzliya: unmapped supervision %r treated as unknown", value)
+    return "unknown"
+
+
+def _hz_kosher_type(fields: Fields) -> list[str] | None:
+    value = fields.get(HZ_KOSHER_TYPE_FIELD, "")
+    types = [
+        canonical for word, canonical in (("בשרי", "meat"), ("חלבי", "dairy"), ("פרווה", "parve"))
+        if word in value
+    ]
+    if value and not types:
+        logger.warning("herzliya: kosher type %r not understood - left unset", value)
+    return types or None
+
+
+HERZLIYA = CouncilConfig(
+    source_id="herzliya",
+    authority="המועצה הדתית הרצליה",
+    default_city="הרצליה",
+    base_url="https://mdh.org.il/directory-kashrut/",
+    supervision=_hz_supervision,
+    kosher_type=_hz_kosher_type,
+    category=lambda fields, name: map_category(fields.get(HZ_CATEGORY_FIELD), name),
+    category_field=HZ_CATEGORY_FIELD,
+    card_display_name="summary-kasher",
+)
+
+
+COUNCILS = {"givat_shmuel": GIVAT_SHMUEL, "petah_tikva": PETAH_TIKVA, "herzliya": HERZLIYA}

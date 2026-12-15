@@ -26356,5 +26356,779 @@
     "lng": 34.9250069,
     "confidence": "medium",
     "out_of_bounds": false
+  },
+  "שלמה המלך 37 קניון, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "דרך איתן 1, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שלמה המלך 37, קרית אונו, ישראל": {
+    "lat": 32.0556714,
+    "lng": 34.8633904,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שמירה אימבר גדיש 9, קרית אונו, ישראל": {
+    "lat": 32.0348373,
+    "lng": 34.8646887,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "המעגל 58, קרית אונו, ישראל": {
+    "lat": 32.0486561,
+    "lng": 34.8650662,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "עזר ומרזוק 6, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שלמה המלך 2, קרית אונו, ישראל": {
+    "lat": 32.0534033,
+    "lng": 34.8550216,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דרך דורי יעקב 7 רימון, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גורדון 3 כן, קרית אונו, ישראל": {
+    "lat": 32.0659487,
+    "lng": 34.8524014,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דרך איתן 1 אונו מרקט, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "עזר ומרזוק 1 לוס אנגלס, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "ירושלים 5, קרית אונו, ישראל": {
+    "lat": 32.0595126,
+    "lng": 34.8632951,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "נעמי שמר 1, קרית אונו, ישראל": {
+    "lat": 32.0354664,
+    "lng": 34.8637196,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדובדבן 7, קרית אונו, ישראל": {
+    "lat": 32.067491,
+    "lng": 34.8663089,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "נעמי שמר 5, קרית אונו, ישראל": {
+    "lat": 32.0374879,
+    "lng": 34.8639213,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "השדרה האקדמית 2, קרית אונו, ישראל": {
+    "lat": 32.036072,
+    "lng": 34.8650343,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הנשיא 57 דרכטן, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "יצחק נבון 3, קרית אונו, ישראל": {
+    "lat": 32.0633582,
+    "lng": 34.8412853,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "יצחק נבון 3 אריאל שרון, קרית אונו, ישראל": {
+    "lat": 32.062082,
+    "lng": 34.8457372,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שמירה אימבר גדיש 11, קרית אונו, ישראל": {
+    "lat": 32.034873,
+    "lng": 34.862016,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "המייסדים 3, קרית אונו, ישראל": {
+    "lat": 32.0572857,
+    "lng": 34.8576914,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הכלנית 17, קרית אונו, ישראל": {
+    "lat": 32.0562366,
+    "lng": 34.8638002,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שלמה המלך 40, קרית אונו, ישראל": {
+    "lat": 32.0545023,
+    "lng": 34.860279,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "השדרה האקדמית 1, קרית אונו, ישראל": {
+    "lat": 32.0364337,
+    "lng": 34.8654131,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "עגנון 13, קרית אונו, ישראל": {
+    "lat": 32.0589717,
+    "lng": 34.8647498,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שמירה אימבר גדיש 9 קריה האקדמית, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "דרך דורי יעקב 7, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "זיידמן 2, קרית אונו, ישראל": {
+    "lat": 32.0619682,
+    "lng": 34.8612896,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "אשכול לוי 121, קרית אונו, ישראל": {
+    "lat": 32.0497893,
+    "lng": 34.8639991,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ירמיהו 25, קרית אונו, ישראל": {
+    "lat": 32.0586583,
+    "lng": 34.8660696,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "נעמי שמר 2, קרית אונו, ישראל": {
+    "lat": 32.0354664,
+    "lng": 34.8637196,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "המעגל 58 רימון, קרית אונו, ישראל": {
+    "lat": 32.0487959,
+    "lng": 34.8677981,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הנשיא 57, קרית אונו, ישראל": {
+    "lat": 32.0598816,
+    "lng": 34.8539752,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "רמז 32, קרית אונו, ישראל": {
+    "lat": 32.064837,
+    "lng": 34.8569952,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "עזר ומרזוק 1, קרית אונו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "כביש 6 מגל מזרח, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קיבוץ להבות חביבה, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מפעלי גרנות, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גבעת חביבה, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קיבוץ מענית, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קיבוץ משמרות, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מועצה אזורית מנשה, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מושב מאור, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "כפר פינס, כפר פינס - מנשה, ישראל": {
+    "lat": 32.485752,
+    "lng": 35.005458,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "משמרות, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מפעל גרנות ד.נ מנשה, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מושב כפר פינס, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שדה יצחק, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מתחם גרנות, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "צומת כרכור מתחם אלונית, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "עין שמר, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קציר, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קרית חינוך שבמועצה האזורית מנשה, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מושב עין עירון, כפר פינס - מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גן השומרון, גן השומרון, ישראל": {
+    "lat": 32.462089,
+    "lng": 34.99748,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "גן שמואל, גן שמואל, ישראל": {
+    "lat": 32.4542476,
+    "lng": 34.9538771,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "כפר פינס, כפר פינס, ישראל": {
+    "lat": 32.485752,
+    "lng": 35.005458,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מענית, מענית, ישראל": {
+    "lat": 32.4539554,
+    "lng": 35.0321727,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "עין עירון, עין עירון, ישראל": {
+    "lat": 32.485095,
+    "lng": 35.008827,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מתחם קניות אלון עין שמר צומת כרכור, עין שמר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שער מנשה, שער מנשה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "תלמי אלעזר, תלמי אלעזר, ישראל": {
+    "lat": 32.4460377,
+    "lng": 34.9730584,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 83, תל מונד, ישראל": {
+    "lat": 32.2506028,
+    "lng": 34.9184839,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 47, תל מונד, ישראל": {
+    "lat": 32.2612887,
+    "lng": 34.9235729,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 56, תל מונד, ישראל": {
+    "lat": 32.2537682,
+    "lng": 34.9186206,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "השקד 4, תל מונד, ישראל": {
+    "lat": 32.2577061,
+    "lng": 34.9185015,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הדקל 41, תל מונד, ישראל": {
+    "lat": 32.2546242,
+    "lng": 34.9189681,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "השקד 2, תל מונד, ישראל": {
+    "lat": 32.25803,
+    "lng": 34.9186357,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 52, תל מונד, ישראל": {
+    "lat": 32.2546242,
+    "lng": 34.9189681,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 54, תל מונד, ישראל": {
+    "lat": 32.2612887,
+    "lng": 34.9235729,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 19, תל מונד, ישראל": {
+    "lat": 32.2612887,
+    "lng": 34.9235729,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 43, תל מונד, ישראל": {
+    "lat": 32.2546242,
+    "lng": 34.9189681,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "אזור תעשייה, תל מונד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הדקל 49, תל מונד, ישראל": {
+    "lat": 32.2612887,
+    "lng": 34.9235729,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדקל 48, תל מונד, ישראל": {
+    "lat": 32.2527943,
+    "lng": 34.9186967,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הסחלב 23 מטולה, מטולה, ישראל": {
+    "lat": 33.2784239,
+    "lng": 35.5715324,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "כתובת מייל -hiba@travelhotels.co.il, מטולה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הארזים 3, מטולה, ישראל": {
+    "lat": 33.2820476,
+    "lng": 35.5780251,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מצפה נפתלי 4, מטולה, ישראל": {
+    "lat": 33.2778276,
+    "lng": 35.5769947,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הארזים 26, מטולה, ישראל": {
+    "lat": 33.2804492,
+    "lng": 35.5751296,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הארזים 6, מטולה, ישראל": {
+    "lat": 33.2820476,
+    "lng": 35.5780251,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הלבנון 22, מטולה, ישראל": {
+    "lat": 33.283516,
+    "lng": 35.5745144,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מצפה נפתלי 9, מטולה, ישראל": {
+    "lat": 33.2778276,
+    "lng": 35.5769947,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הארזים 14, מטולה, ישראל": {
+    "lat": 33.2820476,
+    "lng": 35.5780251,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "החרמון 14, מטולה, ישראל": {
+    "lat": 33.284851,
+    "lng": 35.5759899,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "החרמון 16, מטולה, ישראל": {
+    "lat": 33.284851,
+    "lng": 35.5759899,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הגפן 3, מטולה, ישראל": {
+    "lat": 33.2738086,
+    "lng": 35.583158,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הארזים 21 הארזים 21 מטולה, מטולה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הלבנון 25, מטולה, ישראל": {
+    "lat": 33.283516,
+    "lng": 35.5745144,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הראשונים 21, מטולה, ישראל": {
+    "lat": 33.280014,
+    "lng": 35.5786781,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הראשונים 51, מטולה, ישראל": {
+    "lat": 33.2832127,
+    "lng": 35.5798477,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הר צפיה - מטולה, מטולה, ישראל": {
+    "lat": 33.2752854,
+    "lng": 35.5713276,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "הארזים, מטולה, ישראל": {
+    "lat": 33.2820476,
+    "lng": 35.5780251,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "האירוס 22, מטולה, ישראל": {
+    "lat": 33.2777679,
+    "lng": 35.5705397,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "בזלת צור יגאל 15 מצפה ספיר צור יגאל, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "דרך הפרחים מתחם החי בר (רחוב המרכז 1), כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "בזלת צור יגאל 12, כוכב יאיר, ישראל": {
+    "lat": 32.2179303,
+    "lng": 34.9827592,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ליבנים צור יגאל 16, כוכב יאיר, ישראל": {
+    "lat": 32.2162817,
+    "lng": 34.9885755,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "לב הישוב 1, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "בזלת צור יגאל 14, כוכב יאיר, ישראל": {
+    "lat": 32.2179303,
+    "lng": 34.9827592,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שדרות הארץ מרכז מסחרי כוכב יאיר, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שדרות הארץ מרכז מסחרי תחנת דלק פז, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אורן 26, כוכב יאיר, ישראל": {
+    "lat": 32.2214684,
+    "lng": 34.9913155,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מרכז מסחרי כוכב יאיר, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "בזלת צור יגאל מצפה ספיר צור יגאל, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גרניט צור יגאל 1, כוכב יאיר, ישראל": {
+    "lat": 32.2174359,
+    "lng": 34.9851053,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מצפה ספיר צור יגאל, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גרניט צור יגאל 2, כוכב יאיר, ישראל": {
+    "lat": 32.2174359,
+    "lng": 34.9851053,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "בזלת צור יגאל 10 מצפה ספיר, כוכב יאיר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "סלעית 100 סלעית, סלעית, ישראל": {
+    "lat": 32.3634661,
+    "lng": 35.5103422,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "עמנואל מרכז מסחרי 1 עמנואל, עמנואל, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מאיר מפרמשלאן 35 בחצר, עמנואל, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "חת\"ם סופר 1 מרכז מסחרי עמנואל, עמנואל, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "לוין פנחס 8, עמנואל, ישראל": {
+    "lat": 32.1599622,
+    "lng": 35.1432077,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "חת\"ם סופר, עמנואל, ישראל": {
+    "lat": 32.1630351,
+    "lng": 35.134127,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "א.ת. עמנואל, עמנואל, ישראל": {
+    "lat": 32.1604302,
+    "lng": 35.1403359,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "חת\"ם סופר 1, עמנואל, ישראל": {
+    "lat": 32.1616578,
+    "lng": 35.1326531,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "עמנואל מרכז מסחרי, עמנואל, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הגאון מוילנה 18, עמנואל, ישראל": {
+    "lat": 32.1604663,
+    "lng": 35.1346334,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "לוין פנחס 27, עמנואל, ישראל": {
+    "lat": 32.1618806,
+    "lng": 35.1394434,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "חת\"ם סופר 1 מרכז מסחרי, עמנואל, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קדומים, קדומים, ישראל": {
+    "lat": 32.2186245,
+    "lng": 35.1626342,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "גבעת שלם, קדומים, ישראל": {
+    "lat": 32.2251713,
+    "lng": 35.1633003,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "אזור התעשיה, קדומים, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מעלה שניאור קדומים דרום, קדומים, ישראל": {
+    "lat": 32.214684,
+    "lng": 35.157521,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "חצור הגלילית, חצור הגלילית, ישראל": {
+    "lat": 32.9807261,
+    "lng": 35.5552644,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "בן ציון 24, חצור הגלילית, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אזור התעשייה איזור התעשייה, חצור הגלילית, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הרצל 10, גן יבנה, ישראל": {
+    "lat": 31.7848538,
+    "lng": 34.7066458,
+    "confidence": "medium",
+    "out_of_bounds": false
   }
 }

@@ -56,7 +56,13 @@ _TRAILING_COUNTRY_RE = re.compile(r",\s*(?:Israel|ישראל)\s*$")
 _TRAILING_POSTCODE_RE = re.compile(r",\s*\d{5,7}\s*$")
 _BAAL_RE = re.compile(r'\s*בע"מ\s*$')
 
-CARD_SELECTOR = 'div[data-content-name="kashrut_dir_ltg"][data-display-name="summary-custom_list"]'
+CARD_SELECTOR = 'div[data-content-name="kashrut_dir_ltg"][data-display-name="{display}"]'
+# The plugin's map data, embedded in the page as JSON: one marker per
+# listing with its entity id and coordinates. Used when a card has no Waze
+# link (Herzliya).
+_MAP_MARKER_RE = re.compile(
+    r'"entity_id":(\d+),"content":"(?:[^"\\]|\\.)*","lat":"?(-?[0-9.]+)"?,"lng":"?(-?[0-9.]+)"?'
+)
 
 
 @dataclass
@@ -115,8 +121,10 @@ def _fetch_all_cards(session: requests.Session, config: CouncilConfig) -> list[_
         # (seen 2026-12-14, fine on retry) - wait and try again before calling
         # it a markup change.
         for wait in (*EMPTY_PAGE_RETRY_WAITS_SECONDS, None):
-            soup = BeautifulSoup(_get(session, next_url), "lxml")
-            page_cards = _parse_cards(soup)
+            html = _get(session, next_url)
+            soup = BeautifulSoup(html, "lxml")
+            page_cards = _parse_cards(soup, config.card_display_name)
+            _fill_from_map_markers(html, page_cards)
             if page_cards or wait is None:
                 break
             logger.warning(
@@ -181,9 +189,27 @@ def _find_next_page_url(soup: BeautifulSoup) -> str | None:
     return href
 
 
-def _parse_cards(soup: BeautifulSoup) -> list[_RawCard]:
+def _in_israel(lat: float, lng: float) -> bool:
+    min_lat, max_lat, min_lng, max_lng = ISRAEL_BOUNDS
+    return min_lat <= lat <= max_lat and min_lng <= lng <= max_lng
+
+
+def _fill_from_map_markers(html: str, cards: list[_RawCard]) -> None:
+    """Give cards without Waze coordinates the ones from the page's map
+    markers, matched by entity id."""
+    markers = {}
+    for match in _MAP_MARKER_RE.finditer(html):
+        lat, lng = float(match.group(2)), float(match.group(3))
+        if _in_israel(lat, lng):
+            markers[match.group(1)] = (lat, lng)
+    for card in cards:
+        if card.lat is None and card.entity_id in markers:
+            card.lat, card.lng = markers[card.entity_id]
+
+
+def _parse_cards(soup: BeautifulSoup, display_name: str = "summary-custom_list") -> list[_RawCard]:
     cards = []
-    for entity in soup.select(CARD_SELECTOR):
+    for entity in soup.select(CARD_SELECTOR.format(display=display_name)):
         entity_id = entity.get("data-entity-id")
         if entity_id:
             cards.append(_parse_one_card(entity_id, entity))

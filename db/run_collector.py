@@ -67,6 +67,13 @@ def _petah_tikva():
     return PETAH_TIKVA.source_id, collect(PETAH_TIKVA), True
 
 
+def _herzliya():
+    from collectors.drts.collector import collect
+    from collectors.drts.councils import HERZLIYA
+
+    return HERZLIYA.source_id, collect(HERZLIYA), True
+
+
 def _tzohar():
     # Refuses to run unless TZOHAR_PERMISSION_CONFIRMED=1 (Tzohar's terms
     # forbid automated retrieval without written consent). Deliberately
@@ -108,7 +115,9 @@ def _mdatit_pilot():
 #
 # 2026-12-15 (user's decision after reviewing small towns): the partly-
 # maintained councils are now included too, but only their businesses that
-# carry a current certificate - see MDATIT_CERTIFIED_ONLY_IDS. Councils with
+# carry a current certificate - see MDATIT_CERTIFIED_ONLY_IDS. Same day, the
+# user decided to apply that to every council: a listing without a current
+# certificate (teudah) from the portal is not shown. Councils with
 # their own collector (Netanya 8, Givat Shmuel 56, Tel Aviv 2, Petah Tikva 6,
 # Raanana 21) stay out so nothing is listed twice.
 MDATIT_AUTHORITY_IDS = [
@@ -132,7 +141,8 @@ def _mdatit():
     records = collect(
         MDATIT_AUTHORITY_IDS + MDATIT_CERTIFIED_ONLY_IDS,
         geocode_budget=MDATIT_GEOCODE_BUDGET,
-        certified_only_ids=MDATIT_CERTIFIED_ONLY_IDS,
+        # Every council: only businesses with a current certificate.
+        certified_only_ids=MDATIT_AUTHORITY_IDS + MDATIT_CERTIFIED_ONLY_IDS,
     )
     by_source: dict[str, list[dict]] = {}
     for record in records:
@@ -147,6 +157,7 @@ SOURCES = {
     "raanana": _raanana,
     "givat_shmuel": _givat_shmuel,
     "petah_tikva": _petah_tikva,
+    "herzliya": _herzliya,
     "tzohar": _tzohar,
     "mdatit_pilot": _mdatit_pilot,
     "mdatit": _mdatit,

@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 from collectors.common.schema import CollectorError
 from collectors.drts import collector
-from collectors.drts.councils import GIVAT_SHMUEL, PETAH_TIKVA
+from collectors.drts.councils import GIVAT_SHMUEL, HERZLIYA, PETAH_TIKVA
 
 FIXTURES = Path(__file__).parent / "fixtures" / "drts"
 
@@ -184,3 +184,21 @@ def test_city_and_street_split(address, city, street):
 def test_blank_street_and_postcode_variants():
     assert collector._city_and_street(", פתח תקווה, Israel", PETAH_TIKVA) == ("פתח תקווה", "")
     assert collector._city_and_street("שדרות בגין 38, גבעת שמואל, 5442116", GIVAT_SHMUEL) == ("גבעת שמואל", "שדרות בגין 38")
+
+
+@pytest.fixture
+def hz_records(monkeypatch):
+    monkeypatch.setattr(collector, "_get", lambda session, url: _fixture("hz_page.html"))
+    return collector.collect(HERZLIYA)
+
+
+def test_hz_reads_kasher_display_cards_and_map_marker_coordinates(hz_records):
+    assert len(hz_records) == 4
+    assert all(r["lat"] is not None and r["location_source"] == "published" for r in hz_records)
+    assert all(r["city"] == "הרצליה" for r in hz_records)
+
+
+def test_hz_supervision_and_kosher_type(hz_records):
+    assert {r["supervision_level"] for r in hz_records} <= {"regular", "mehadrin"}
+    assert "mehadrin" in {r["supervision_level"] for r in hz_records}
+    assert all(r["kosher_type"] for r in hz_records)

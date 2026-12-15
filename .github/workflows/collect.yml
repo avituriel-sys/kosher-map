@@ -41,7 +41,7 @@ jobs:
         # connections from GitHub's runners (TLS handshake dropped every time,
         # 2026-12-14) while working from an Israeli connection, so it is run
         # by hand: python -m db.run_collector mdatit
-        source: [netanya, tlv, tlv_revoked, raanana, givat_shmuel, petah_tikva]
+        source: [netanya, tlv, tlv_revoked, raanana, givat_shmuel, petah_tikva, herzliya]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
