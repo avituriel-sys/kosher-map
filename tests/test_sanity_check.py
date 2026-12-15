@@ -213,6 +213,8 @@ def test_map_cuisine_type(external_category, expected):
         ("חנות בשר", "butcher"),
         ("חנות לגבינות", "delicatessen"),
         ("יקב", "winery"),
+        ("בית ילדים", "institutional_kitchen"),
+        ("חנות קינוחים", "bakery_patisserie"),
         ("חנות סלטים", None),          # nothing recognisable - not guessed
         ("", None),
         (None, None),
