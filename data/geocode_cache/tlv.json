@@ -5230,5 +5230,35 @@
     "lng": 34.841388,
     "confidence": "high",
     "out_of_bounds": false
+  },
+  "תל גיבורים 5, תל אביב-יפו, ישראל": {
+    "lat": 32.041257,
+    "lng": 34.770158,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "נחלת בנימין 52, תל אביב-יפו, ישראל": {
+    "lat": 32.063335,
+    "lng": 34.771519,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שרונה מרקט חנות 22, תל אביב-יפו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אחד העם 9, תל אביב-יפו, ישראל": {
+    "lat": 32.0644734,
+    "lng": 34.7699118,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "מנחם בגין 23, תל אביב-יפו, ישראל": {
+    "lat": 32.06385,
+    "lng": 34.7797765,
+    "confidence": "high",
+    "out_of_bounds": false
   }
 }
