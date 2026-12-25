@@ -74,6 +74,7 @@
     <div class="filter-title">גוף משגיח</div>
     <div class="legend-row" data-body="rabbinate">🏛️ רבנות / מועצה דתית מקומית</div>
     <div class="legend-row" data-body="tzohar">✡️ השגחת צהר</div>
+    <div class="legend-row" data-body="badatz">🔷 בד"ץ בית יוסף</div>
   </div>
 
   <details open>
@@ -114,6 +115,7 @@ function businessPopupHtml(p) {
     <div class="popup-row">${p.address_raw}, ${p.city}</div>
     <div class="popup-row">כשרות: ${kosherType} · השגחה: ${supervision}</div>
     <div class="popup-row">${p.certifying_authority}</div>
+    ${p.also_certified ? `<div class="popup-row">+ ${p.also_certified}${p.also_certified_url ? ` (<a href="${p.also_certified_url}" target="_blank" rel="noopener">מקור</a>)` : ""}</div>` : ""}
     ${p.phone ? `<div class="popup-row">📞 ${p.phone}</div>` : ""}
     ${p.source_url ? `<div class="popup-link"><a href="${p.source_url}" target="_blank" rel="noopener">מקור</a></div>` : ""}
   `;
@@ -148,17 +150,20 @@ const DEFAULT_CATEGORIES = new Set([
 // categories actually occur in the data.
 const activeKosherColors = new Set(["meat", "dairy_parve", "mixed", "unknown"]);
 // Who supervises: the local rabbinate / religious council (every municipal
-// source) or Tzohar, a private hechsher. Keyed off certifying_authority.
-const activeBodies = new Set(["rabbinate", "tzohar"]);
-function supervisingBodyKey(properties) {
-  return (properties.certifying_authority || "").includes("צהר") ? "tzohar" : "rabbinate";
+// source), Tzohar, or Badatz Beit Yosef. A business certified by two of them
+// is one pin (merged by scripts/export_map_data.py) whose `bodies` lists
+// both, so it shows when either is selected.
+const activeBodies = new Set(["rabbinate", "tzohar", "badatz"]);
+function supervisingBodyKeys(properties) {
+  if (properties.bodies) return properties.bodies.split(",");
+  return [(properties.certifying_authority || "").includes("צהר") ? "tzohar" : "rabbinate"];
 }
 let activeCategories = new Set();
 let fullGeojson = null; // the unfiltered FeatureCollection, kept so filtering never needs to re-fetch
 
 function passesFilters(properties) {
   return activeKosherColors.has(kosherColorKey(properties.kosher_type))
-    && activeBodies.has(supervisingBodyKey(properties))
+    && supervisingBodyKeys(properties).some(key => activeBodies.has(key))
     && activeCategories.has(properties.category_canonical);
 }
 
@@ -193,9 +198,12 @@ function wireKosherToggles(map) {
 // than one body (i.e. once Tzohar listings are published alongside the
 // rabbinate ones); with a single body there is nothing to choose between.
 function wireBodyFilter(map, rows) {
-  const present = new Set(rows.map(supervisingBodyKey));
+  const present = new Set(rows.flatMap(supervisingBodyKeys));
   if (present.size < 2) return;
   document.getElementById("body-filter").hidden = false;
+  document.querySelectorAll(".legend-row[data-body]").forEach(row => {
+    if (!present.has(row.dataset.body)) row.hidden = true;
+  });
   document.querySelectorAll(".legend-row[data-body]").forEach(row => {
     row.addEventListener("click", () => {
       const key = row.dataset.body;

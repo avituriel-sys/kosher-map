@@ -1,0 +1,920 @@
+{
+  "הסיבים 19, פתח תקוה, ישראל": {
+    "lat": 32.0894401,
+    "lng": 34.8570886,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "צה\"ל 1, אשקלון, ישראל": {
+    "lat": 31.7934116,
+    "lng": 34.6395461,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שטמפפר 24, פתח תקוה, ישראל": {
+    "lat": 32.0908823,
+    "lng": 34.8873054,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שמאי 9, ירושלים, ישראל": {
+    "lat": 31.7811167,
+    "lng": 35.2176763,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "קניון קניותר, האירוסים 53, נס ציונה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "דרך זאב ז'בוטינסקי 72, פתח תקוה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קניון עזריאלי, תל אביב - יפו, ישראל": {
+    "lat": 32.074733,
+    "lng": 34.7918229,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "רבינזון יחזקאל 10, פתח תקוה, ישראל": {
+    "lat": 32.0974521,
+    "lng": 34.8833964,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ברקת 24, חולון, ישראל": {
+    "lat": 32.0087355,
+    "lng": 34.7742141,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "חניתה 30, חיפה, ישראל": {
+    "lat": 32.7930571,
+    "lng": 35.0114298,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הרצל 77, נהריה, ישראל": {
+    "lat": 33.0006082,
+    "lng": 35.0949207,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דרך עכו 140, קריית ביאליק, ישראל": {
+    "lat": 32.825021,
+    "lng": 35.079888,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "האצטדיון 4, קריית חיים, ישראל": {
+    "lat": 32.8238465,
+    "lng": 35.0586176,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ויצמן 10, קריית ים, ישראל": {
+    "lat": 32.8507869,
+    "lng": 35.070934,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הציונות 9, אשדוד, ישראל": {
+    "lat": 31.7880898,
+    "lng": 34.6417289,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "רוטשילד 77, פתח תקוה, ישראל": {
+    "lat": 32.0869045,
+    "lng": 34.8820315,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "יפו 228, ירושלים, ישראל": {
+    "lat": 31.7888612,
+    "lng": 35.202168,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הדקל 58, תל מונד, ישראל": {
+    "lat": 32.2506028,
+    "lng": 34.9184839,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "קיבוץ דורות, ישראל": {
+    "lat": 31.510739,
+    "lng": 34.648852,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "יפו 202, ירושלים, ישראל": {
+    "lat": 31.7874363,
+    "lng": 35.2080737,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "לוינסקי 46, תל אביב - יפו, ישראל": {
+    "lat": 32.0595101,
+    "lng": 34.7728557,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הרצל 12, אשקלון, ישראל": {
+    "lat": 31.66435,
+    "lng": 34.5867144,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ביאליק 37, אשקלון, ישראל": {
+    "lat": 31.7943175,
+    "lng": 34.6451238,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "סימטת בית הבד 6, תל אביב - יפו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הרכבת 28, תל אביב - יפו, ישראל": {
+    "lat": 32.062366,
+    "lng": 34.779503,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שוקן 30, תל אביב - יפו, ישראל": {
+    "lat": 32.051658,
+    "lng": 34.772028,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שמחה הולצברג 16, רמלה, ישראל": {
+    "lat": 31.9318243,
+    "lng": 34.8531317,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "השקד 1, תל מונד, ישראל": {
+    "lat": 32.25803,
+    "lng": 34.9186357,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מושב כפר הס מ. 40692, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שוק - זאב ליפקיס 8, פתח תקוה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הקציר 6, באר טוביה, ישראל": {
+    "lat": 31.8065659,
+    "lng": 34.7441903,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "המרכז הרפואי לגליל נהריה, נהריה, ישראל": {
+    "lat": 33.0100224,
+    "lng": 35.1169063,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הגעתון 35, נהריה, ישראל": {
+    "lat": 33.0061399,
+    "lng": 35.0976482,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "צומת ראם מסמיה, תחנת דלק פז, קריית מלאכי, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "העצמאות 77, קריית אתא, ישראל": {
+    "lat": 32.7949722,
+    "lng": 35.1020661,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הרצל 75, בת ים, ישראל": {
+    "lat": 32.0191421,
+    "lng": 34.7450385,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "8 (זו לא טעות - זה השם של הרחוב) 8 א.ת., קצרין, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שוק רמלה, ז'בוטינסקי 5, רמלה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "השיזף 10 - אבן יהודה, נתניה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הבנאי 14, חולון, ישראל": {
+    "lat": 32.0154274,
+    "lng": 34.8042234,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "בלפור 88, בת ים, ישראל": {
+    "lat": 32.0184238,
+    "lng": 34.7454697,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "מקווה ישראל 5, תל אביב - יפו, ישראל": {
+    "lat": 32.062738,
+    "lng": 34.775931,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הרב מיימון 14, נהריה, ישראל": {
+    "lat": 33.0099043,
+    "lng": 35.1077788,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דניאל 27, תל אביב - יפו, ישראל": {
+    "lat": 32.067598,
+    "lng": 34.766569,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "סעדיה חתוכה 24, יהוד, ישראל": {
+    "lat": 32.0304761,
+    "lng": 34.8886808,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "האצ\"ל 41, תל אביב - יפו, ישראל": {
+    "lat": 32.0924087,
+    "lng": 34.7858614,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "אברהם גרון 4, יהוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שי עגנון 2, נתניה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "דואני 20, יבנה, ישראל": {
+    "lat": 31.8730528,
+    "lng": 34.7395977,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "אזור תעשייה שער בנימין, שער בנימין, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שדרות משה דיין 109, ירושלים, ישראל": {
+    "lat": 31.8279313,
+    "lng": 35.2405111,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "ביאליק 5, רמלה, ישראל": {
+    "lat": 31.9207912,
+    "lng": 34.8678422,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מושב ברקת 14, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הכרמל 9, תל אביב - יפו, ישראל": {
+    "lat": 32.067975,
+    "lng": 34.767945,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "תמוז 14, אשדוד, ישראל": {
+    "lat": 31.7819086,
+    "lng": 34.637722,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "גני יער, האילון 12, לוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "היצירה 8, רמלה, ישראל": {
+    "lat": 31.9328219,
+    "lng": 34.8829483,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הסוללים 2, בת ים, ישראל": {
+    "lat": 32.0077697,
+    "lng": 34.7469071,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שבט לוי 7, אשדוד, ישראל": {
+    "lat": 31.7784448,
+    "lng": 34.634625,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "צה\"ל 2, קניון נווה רם, רמלה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אגריפס 44, ירושלים, ישראל": {
+    "lat": 31.7841713,
+    "lng": 35.2120334,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "העמקים 22, טבריה, ישראל": {
+    "lat": 32.7888029,
+    "lng": 35.5369305,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הדרור 60, יבנה, ישראל": {
+    "lat": 31.877677,
+    "lng": 34.7458834,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "אליהו קורן 27, ירושלים, ישראל": {
+    "lat": 31.7224316,
+    "lng": 35.2246267,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ויצמן 22, נס ציונה, ישראל": {
+    "lat": 31.9280433,
+    "lng": 34.7984813,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "חיים עוזר 18, פתח תקוה, ישראל": {
+    "lat": 32.0878626,
+    "lng": 34.8864824,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "מנחם בגין 44, תל אביב - יפו, ישראל": {
+    "lat": 32.06277,
+    "lng": 34.778908,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "סמלו 78 78, נתיבות, ישראל": {
+    "lat": 31.4148454,
+    "lng": 34.6036187,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הגדוד העברי 1, חנות 7, אשדוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "גרוסמן 25, תל אביב - יפו, ישראל": {
+    "lat": 32.04099,
+    "lng": 34.765811,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "אהוד קינמון 27, בת ים, ישראל": {
+    "lat": 32.009775,
+    "lng": 34.7494648,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "כיכר המייסדים 2, ראשון לציון, ישראל": {
+    "lat": 31.9644705,
+    "lng": 34.8073937,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "קדושי קהיר 13 א', עכו, ישראל": {
+    "lat": 32.9289,
+    "lng": 35.0910776,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "בן גוריון 13, בני ברק, ישראל": {
+    "lat": 32.0937109,
+    "lng": 34.8225162,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "סוקולוב 49, חולון, ישראל": {
+    "lat": 32.0229598,
+    "lng": 34.7758915,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "קניון סי-מול, הגדוד העיברי 6, אשדוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "האנגר 21 נמל תל אביב, תל אביב - יפו, ישראל": {
+    "lat": 32.0997849,
+    "lng": 34.7744385,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דרך עכו 1, אזור תעשייה נעמן, קריית מוצקין, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "המלאכה 39, חולון, ישראל": {
+    "lat": 32.0151393,
+    "lng": 34.8004253,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "ראש צורים גוש עציון, גוש עציון, ישראל": {
+    "lat": 31.6676473,
+    "lng": 35.1253478,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "הרואה 104, רמת גן, ישראל": {
+    "lat": 32.0687434,
+    "lng": 34.8431696,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שטמפפר 73, פתח תקוה, ישראל": {
+    "lat": 32.0939501,
+    "lng": 34.8897946,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "גיא אוני 12, אשדוד, ישראל": {
+    "lat": 31.7858334,
+    "lng": 34.6599932,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דרך מגדיאל 57, הוד השרון, ישראל": {
+    "lat": 32.1569253,
+    "lng": 34.8972065,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "בלפור 144, בת ים, ישראל": {
+    "lat": 32.0127262,
+    "lng": 34.742136,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הגולן 2, נהריה, ישראל": {
+    "lat": 33.0056552,
+    "lng": 35.1065629,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "יקינטון 14, כפר יונה, כפר יונה, ישראל": {
+    "lat": 32.3122862,
+    "lng": 34.9393082,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ז'בוטינסקי 61, קריית מוצקין, ישראל": {
+    "lat": 32.8363157,
+    "lng": 35.073418,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הגדוד העיברי 1, אשדוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מרום נווה, לנדאו 7, רמת גן, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "עין גנים 96, פתח תקוה, ישראל": {
+    "lat": 32.0878696,
+    "lng": 34.8945415,
+    "confidence": "low",
+    "out_of_bounds": false
+  },
+  "מרדכי בן דרור 4, פתח תקוה, ישראל": {
+    "lat": 32.1001215,
+    "lng": 34.8900744,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הרי יהודה 56, גני תקווה, ישראל": {
+    "lat": 32.0609783,
+    "lng": 34.8693032,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "יד אליהו, יגאל אלון 51, תל אביב - יפו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "כיכר העצמאות 1, נתניה, ישראל": {
+    "lat": 32.330432,
+    "lng": 34.8515435,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "תוצרת הארץ 9, תל אביב - יפו, ישראל": {
+    "lat": 32.0732386,
+    "lng": 34.7975311,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שדרות רגר 53, באר שבע, ישראל": {
+    "lat": 31.2538282,
+    "lng": 34.7983238,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "תאנה 24, באר שבע, ישראל": {
+    "lat": 31.2332104,
+    "lng": 34.7970895,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הציונות 13, אשדוד, ישראל": {
+    "lat": 31.7872584,
+    "lng": 34.6444136,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "חטיבה תשע 9, עפולה, ישראל": {
+    "lat": 32.6122058,
+    "lng": 35.2879972,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "קניון פרץ סנטר, דימונה, ישראל": {
+    "lat": 31.060742,
+    "lng": 35.019583,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "בילו 2, רחובות, ישראל": {
+    "lat": 31.9284336,
+    "lng": 34.7963986,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הנחושת 1, תל אביב - יפו, ישראל": {
+    "lat": 32.1088395,
+    "lng": 34.8388122,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "שדרות משה דיין 107, ירושלים, ישראל": {
+    "lat": 31.8282974,
+    "lng": 35.2402189,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הנביאים 31, פתח תקוה, ישראל": {
+    "lat": 32.0718675,
+    "lng": 34.8983375,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "סוקולוב 64, חולון, ישראל": {
+    "lat": 32.0229124,
+    "lng": 34.7730972,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "ראובן 1, שד' הדקל 11, בית שמש, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "קניון לב העיר, כיכר פז 3, קריית גת, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "רוטשילד 58, כפר סבא, ישראל": {
+    "lat": 32.174372,
+    "lng": 34.9082594,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מנחם בן סרוק 10, הרצליה, ישראל": {
+    "lat": 32.1636346,
+    "lng": 34.8325002,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "היצהר 2 - חשמונאים, חשמונאים, ישראל": {
+    "lat": 31.9314708,
+    "lng": 35.0212631,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "יוסף פפר 9, פתח תקוה, ישראל": {
+    "lat": 32.0915917,
+    "lng": 34.8960208,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "נחל זוהר 22, מודיעין מכבים רעות, ישראל": {
+    "lat": 31.8920961,
+    "lng": 35.008672,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "כצנלסון 123, גבעתיים, ישראל": {
+    "lat": 32.0770452,
+    "lng": 34.8153587,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "כנרת 5, חנות 40, אשדוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "חלוצי יסוד המעלה 7, ראשון לציון, ישראל": {
+    "lat": 31.9610626,
+    "lng": 34.8077613,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שטמפר 21, פתח תקוה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אליעזר פרידמן 9, קניון סירקין קומה ג', פתח תקוה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אבן עזרא 4, אשדוד, ישראל": {
+    "lat": 31.7970105,
+    "lng": 34.6491011,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "השקמה 2, אזור, ישראל": {
+    "lat": 32.1060995,
+    "lng": 35.1736856,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "צבי בורנשטיין 312, ירוחם, ישראל": {
+    "lat": 30.9867903,
+    "lng": 34.9318297,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "אדר 4, אשדוד, ישראל": {
+    "lat": 31.7805208,
+    "lng": 34.639428,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הקליטה 3, אשדוד, ישראל": {
+    "lat": 31.7878446,
+    "lng": 34.6422826,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "יצחק שדה 34, פתח תקוה, ישראל": {
+    "lat": 32.0874902,
+    "lng": 34.8776941,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "ביאליק 21, קדימה, ישראל": {
+    "lat": 32.2850287,
+    "lng": 34.9078355,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "שמואל הנביא 6/4, מודיעין מכבים רעות, ישראל": {
+    "lat": 31.9138155,
+    "lng": 35.0029985,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "חבצלת 1, נס ציונה, ישראל": {
+    "lat": 31.9329057,
+    "lng": 34.7925535,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הירמוך 5, יבנה, ישראל": {
+    "lat": 31.8873993,
+    "lng": 34.7311402,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מורשת ישראל 15, ראשון לציון, ישראל": {
+    "lat": 31.9756948,
+    "lng": 34.7741747,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הרצל 57, לוד, ישראל": {
+    "lat": 31.9531827,
+    "lng": 34.8953148,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מושב תנובות משק 59, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "הבנאי 40, חולון, ישראל": {
+    "lat": 32.0117739,
+    "lng": 34.8013001,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "העצמאות 53, חיפה, ישראל": {
+    "lat": 32.8192395,
+    "lng": 34.9990162,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מבנה תל חנן, דרך בר יהודה 147, נשר, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "חשמונאים 20, גן יבנה, ישראל": {
+    "lat": 31.7823695,
+    "lng": 34.6895788,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "הפרת 2, יבנה, ישראל": {
+    "lat": 31.8879237,
+    "lng": 34.7390623,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "החלמונית 20, ראשון לציון, ישראל": {
+    "lat": 31.9726603,
+    "lng": 34.7837142,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "יהודה הלוי 37, אשקלון, ישראל": {
+    "lat": 31.6576213,
+    "lng": 34.5636707,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "התקווה 3, תל אביב - יפו, ישראל": {
+    "lat": 32.053452,
+    "lng": 34.790794,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "הראשונים 26 חנות 112, אשדוד, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "השריון 6, רמלה, ישראל": {
+    "lat": 31.9334557,
+    "lng": 34.8561756,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "האומן 41, נתיבות, ישראל": {
+    "lat": 31.4190976,
+    "lng": 34.5959359,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מושב נחלים, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "מפעלות 13, ירושלים, ישראל": {
+    "lat": 31.8574396,
+    "lng": 35.2163447,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "החרובית 30, מעלה אדומים, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "שד' החיל 2, תל אביב - יפו, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "חוצות המפרץ, רח' החרושת, חיפה, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "ז'בוטינסקי 72, פתח תקוה, ישראל": {
+    "lat": 32.0933199,
+    "lng": 34.8655119,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "בר יהודה 111, נשר, ישראל": {
+    "lat": 32.7553561,
+    "lng": 35.0614638,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "דרך אגודת ספורט בית\"ר 1, ירושלים, ישראל": {
+    "lat": null,
+    "lng": null,
+    "confidence": null,
+    "out_of_bounds": false
+  },
+  "אירית 2, נהריה, ישראל": {
+    "lat": 32.9907949,
+    "lng": 35.095717,
+    "confidence": "high",
+    "out_of_bounds": false
+  },
+  "מנחם בגין 4, מזכרת בתיה, ישראל": {
+    "lat": 31.8501698,
+    "lng": 34.8414608,
+    "confidence": "medium",
+    "out_of_bounds": false
+  },
+  "מודיעין 1, לוד, ישראל": {
+    "lat": 31.9545379,
+    "lng": 34.8916536,
+    "confidence": "medium",
+    "out_of_bounds": false
+  }
+}

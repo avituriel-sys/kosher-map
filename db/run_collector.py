@@ -82,6 +82,12 @@ def _even_yehuda():
     return SOURCE_ID, collect(), True
 
 
+def _badatz():
+    from collectors.badatz.collector import SOURCE_ID, collect
+
+    return SOURCE_ID, collect(), True
+
+
 def _tzohar():
     # Refuses to run unless TZOHAR_PERMISSION_CONFIRMED=1 (Tzohar's terms
     # forbid automated retrieval without written consent). Deliberately
@@ -167,6 +173,7 @@ SOURCES = {
     "petah_tikva": _petah_tikva,
     "herzliya": _herzliya,
     "even_yehuda": _even_yehuda,
+    "badatz": _badatz,
     "tzohar": _tzohar,
     "mdatit_pilot": _mdatit_pilot,
     "mdatit": _mdatit,
